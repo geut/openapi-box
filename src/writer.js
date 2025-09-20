@@ -15,6 +15,7 @@ const scalarTypes = {
   boolean: 'Boolean',
   integer: 'Integer',
   null: 'Null',
+  Date: 'Date'
 }
 
 const createCodeBlockWriter = () => new CodeBlockWriter({
