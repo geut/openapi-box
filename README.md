@@ -19,6 +19,35 @@ $ npm install @geut/openapi-box @sinclair/typebox
 
 ## Usage
 
+### CLI Flags
+
+The `openapi-box` CLI supports the following flags:
+
+| Flag                | Short | Type     | Default        | Description                                                                 |
+|---------------------|-------|----------|----------------|-----------------------------------------------------------------------------|
+| --output            | -o    | string   | schema.js      | Output filename                                                             |
+| --header            | -h    | string[] |                | Send headers to the request (for remote input).                             |
+| --cjs               |       | boolean  | false          | Generate a CommonJS file                                                    |
+| --remove-prefix     | -r    | string   |                | Remove prefix string from every endpoint                                    |
+| --head-template     | -ht   | string   |                | Path to a local file to override the [head-template](https://github.com/geut/openapi-box/blob/ed1258d928c90f35239bcdecb5cac180e8ccca85/src/head-template.js)                       |
+
+#### Examples
+
+Generate from a local file:
+```bash
+$ openapi-box ./openapi.json
+```
+
+Generate from a remote URL with a header:
+```bash
+$ openapi-box https://api.com/doc.json -h 'Authorization=Bearer secrettoken'
+```
+
+Use a custom head template:
+```bash
+$ openapi-box ./openapi.json --head-template ./head-template.js
+```
+
 1. Generate the schema from an OpenApi url (it can a be filepath too):
 ```bash
 $ openapi-box https://petstore3.swagger.io/api/v3/openapi.json
